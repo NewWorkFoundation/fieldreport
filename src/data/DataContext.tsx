@@ -15,16 +15,13 @@ import type {
   EloundouFile,
   EloundouScore,
   EntryWageTrend,
-  EntryWageTrendFile,
   Major,
   Occupation,
   StatesFile,
   UnobviousPath,
-  UnobviousPathsFile,
 } from '../types'
 import { assetUrl } from '../lib/assetUrl'
-import { competitionLevelFromRatio } from '../lib/labels'
-import { isRealMajor, majorDisplayName } from '../lib/majorName'
+import { fetchJson, loadCatalog, type Catalog } from './catalog'
 
 interface DataContextValue {
   majors: Major[]
@@ -47,102 +44,29 @@ interface DataContextValue {
 
 const DataContext = createContext<DataContextValue | null>(null)
 
-async function fetchJson<T>(url: string): Promise<T> {
-  let lastError: unknown
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      const res = await fetch(url, {
-        cache: attempt > 0 ? 'reload' : import.meta.env.DEV ? 'no-cache' : 'force-cache',
-      })
-      if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`)
-      return await res.json() as T
-    } catch (error) {
-      lastError = error
-      if (attempt < 2) {
-        await new Promise((resolve) => window.setTimeout(resolve, 150 * (attempt + 1)))
-      }
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error(`Failed to fetch ${url}`)
+const emptyCatalog = {
+  majors: [], occupations: [], crosswalk: {}, eloundouFile: null,
+  aiImpactFile: null, wageTrendFile: null, unobviousFile: null, error: null,
 }
 
-export function DataProvider({ children }: { children: ReactNode }) {
-  const [majors, setMajors] = useState<Major[]>([])
-  const [occupations, setOccupations] = useState<Occupation[]>([])
-  const [crosswalk, setCrosswalk] = useState<Crosswalk>({})
-  const [eloundouFile, setEloundouFile] = useState<EloundouFile | null>(null)
-  const [aiImpactFile, setAiImpactFile] = useState<AiImpactFile | null>(null)
-  const [wageTrendFile, setWageTrendFile] = useState<EntryWageTrendFile | null>(null)
-  const [unobviousFile, setUnobviousFile] = useState<UnobviousPathsFile | null>(null)
-  const [stateData, setStateData] = useState<StatesFile | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  const stateDataRef = useRef<StatesFile | null>(null)
+export function DataProvider({ children, initialCatalog, initialStates }: {
+  children: ReactNode
+  initialCatalog?: Catalog
+  initialStates?: StatesFile
+}) {
+  const [catalog, setCatalog] = useState(initialCatalog)
+  const { majors, occupations, crosswalk, eloundouFile, aiImpactFile, wageTrendFile, unobviousFile, error } = catalog ?? emptyCatalog
+  const loading = !catalog
+  const [stateData, setStateData] = useState<StatesFile | null>(initialStates ?? null)
+  const stateDataRef = useRef<StatesFile | null>(initialStates ?? null)
   const stateLoadingRef = useRef(false)
 
   useEffect(() => {
+    if (initialCatalog) return
     let cancelled = false
-    ;(async () => {
-      try {
-        const [mResult, oResult, cResult, eResult, aResult, wResult, uResult] =
-          await Promise.allSettled([
-            fetchJson<Major[]>(assetUrl('data/majors.json')),
-            fetchJson<Occupation[]>(assetUrl('data/occupations.json')),
-            fetchJson<Crosswalk>(assetUrl('data/crosswalk.json')),
-            fetchJson<EloundouFile>(assetUrl('data/eloundou.json')),
-            fetchJson<AiImpactFile>(assetUrl('data/ai-impact.json')),
-            fetchJson<EntryWageTrendFile>(assetUrl('data/entry-wage-trend.json')),
-            fetchJson<UnobviousPathsFile>(assetUrl('data/unobvious-paths.json')),
-          ])
-        if (cancelled) return
-
-        if (mResult.status === 'fulfilled') {
-          setMajors(
-            mResult.value
-              .filter((major) => isRealMajor(major.cip))
-              .map((major) => ({
-                ...major,
-                name: majorDisplayName(major.name),
-              })),
-          )
-        }
-        if (oResult.status === 'fulfilled') {
-          setOccupations(
-            oResult.value.map((occ) => ({
-              ...occ,
-              competitionLevel: competitionLevelFromRatio(occ.graduatesPerOpening),
-            })),
-          )
-        }
-        if (cResult.status === 'fulfilled') setCrosswalk(cResult.value)
-        if (eResult.status === 'fulfilled') setEloundouFile(eResult.value)
-        if (aResult.status === 'fulfilled') setAiImpactFile(aResult.value)
-        if (wResult.status === 'fulfilled') setWageTrendFile(wResult.value)
-        if (uResult.status === 'fulfilled') setUnobviousFile(uResult.value)
-
-        const failed = [mResult, oResult, cResult, eResult, aResult, wResult, uResult].filter(
-          (result): result is PromiseRejectedResult => result.status === 'rejected',
-        )
-        if (failed.length) {
-          setError(
-            failed
-              .map((result) =>
-                result.reason instanceof Error ? result.reason.message : 'Failed to load data',
-              )
-              .join('; '),
-          )
-        }
-      } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load data')
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [])
+    void loadCatalog().then(data => { if (!cancelled) setCatalog(data) })
+    return () => { cancelled = true }
+  }, [initialCatalog])
 
   const loadStateData = useCallback(async () => {
     if (stateDataRef.current || stateLoadingRef.current) return

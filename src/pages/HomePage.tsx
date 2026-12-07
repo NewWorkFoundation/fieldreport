@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { MajorSearch } from '../components/MajorSearch'
 import { DocumentMeta } from '../components/DocumentMeta'
 import { Mascot } from '../components/Mascot'
@@ -7,7 +8,7 @@ import { useTheme } from '../lib/theme'
 import { useData } from '../data/DataContext'
 
 export function HomePage() {
-  const { majors, loading, error } = useData()
+  const { majors, occupations, loading, error } = useData()
   const { resultsBase } = useAppPaths()
   const { isDark } = useTheme()
 
@@ -41,17 +42,22 @@ export function HomePage() {
           )}
         </div>
 
+        <nav aria-label="Browse reports" className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          <Link to="/majors" className="underline">Browse majors</Link>
+          <Link to="/occupations" className="underline">Browse occupations</Link>
+        </nav>
+
         <div className="mt-12 flex items-center justify-center gap-6 sm:gap-12 text-center">
           <div>
             <div className="text-2xl sm:text-3xl font-bold text-ink font-mono tabular-nums">
-              811
+              {loading ? '…' : occupations.length.toLocaleString('en-US')}
             </div>
             <div className="text-xs text-muted mt-1">Occupations</div>
           </div>
           <div className="h-8 w-px bg-border" />
           <div>
             <div className="text-2xl sm:text-3xl font-bold text-ink font-mono tabular-nums">
-              1,920
+              {loading ? '…' : majors.length.toLocaleString('en-US')}
             </div>
             <div className="text-xs text-muted mt-1">Degrees</div>
           </div>

@@ -22,6 +22,7 @@ jobs:
       - run: npm test
       - run: npm run lint
       - run: npm run build
+      - run: node --test scripts/test-built-reports.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser -- --trace retain-on-failure
       - uses: actions/upload-artifact@v4

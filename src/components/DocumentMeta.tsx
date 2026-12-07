@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useContext, useEffect } from 'react'
+import { StaticMetadata } from '../lib/staticMetadata'
 import { useLocation } from 'react-router-dom'
 
 const DEFAULT_TITLE = 'Field Report'
@@ -24,12 +25,14 @@ export function DocumentMeta({
   description?: string
 }) {
   const { pathname } = useLocation()
+  const fullTitle = title ? `${title} · ${DEFAULT_TITLE}` : DEFAULT_TITLE
+  const collect = useContext(StaticMetadata)
+  collect?.(fullTitle, description)
   useEffect(() => {
-    const fullTitle = title ? `${title} · ${DEFAULT_TITLE}` : DEFAULT_TITLE
     document.title = fullTitle
 
     const path = pathname.replace(/\/$/, '') || '/'
-    const canonicalPath = /^\/v[23]$/.test(path) ? '/' : path.replace(/^\/v[23]\/receipts$/, '/receipts')
+    const canonicalPath = /^\/v[23]$/.test(path) ? '/' : path.replace(/^\/v[23]\/(receipts$|map\/)/, '/$1')
     const url = `https://fieldreport.dearcc.org${canonicalPath}`
     const image = 'https://fieldreport.dearcc.org/brand/field-report-social.png'
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
@@ -54,7 +57,7 @@ export function DocumentMeta({
       document.title = DEFAULT_TITLE
       upsertMeta('name', 'description', DEFAULT_DESCRIPTION)
     }
-  }, [title, description, pathname])
+  }, [fullTitle, description, pathname])
 
   return null
 }

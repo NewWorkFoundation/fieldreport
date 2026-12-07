@@ -952,6 +952,7 @@ function OccupancyRow({
       <td className="px-3 py-3 align-top">
         <Link
           to={`${mapBase}/${occ.soc}${mapFrom}`}
+          aria-label={`State employment and pay map for ${occ.title}`}
           onClick={(e) => e.stopPropagation()}
           className="text-ink underline underline-offset-2 hover:text-primary text-sm"
         >
@@ -1262,6 +1263,7 @@ function OccCard({
         <div className="flex flex-col items-end gap-0.5 shrink-0 text-sm font-medium">
           <Link
             to={`${mapBase}/${occ.soc}${mapFrom}`}
+            aria-label={`State employment and pay map for ${occ.title}`}
             onClick={(e) => e.stopPropagation()}
             className="text-ink underline underline-offset-2 min-h-11 inline-flex items-center"
           >
