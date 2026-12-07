@@ -18,6 +18,13 @@ test('all generated pages have their own HTML, metadata and production canonical
     assert.doesNotMatch(html, /<div id="root"><\/div>/)
     if (path.startsWith('/results/') || path.startsWith('/map/')) {
       assert.match(html, /<h1\b/)
+      const disclosures = Array.from(html.matchAll(/<details\b[^>]*>(.*?)<\/details>/gs), match => match[1])
+      if (path.startsWith('/results/')) {
+        assert.ok(disclosures.some(note => note.includes('Whether the door into this occupation is getting harder or easier')), path)
+      } else {
+        assert.ok(disclosures.some(note => note.includes('aria-label="About AI exposure"') &&
+          /<\/summary><span[^>]*>[^<]+<\/span>/.test(note)), path)
+      }
       assert.ok(html.includes(path.split('/').pop()), path)
     }
   }

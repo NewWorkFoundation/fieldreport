@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode, type MouseEvent } from 'react'
+import { useEffect, useId, useState, type ReactNode, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 
 /** Hover on desktop, tap to toggle on touch. Explanations stay off the table. */
@@ -14,11 +14,14 @@ export function HoverTip({
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
   const [pinned, setPinned] = useState(false)
 
+  const noteId = useId()
+
   function place(e: MouseEvent) {
     setPos({ x: e.clientX, y: e.clientY })
   }
 
   function onClick(e: MouseEvent) {
+    e.preventDefault()
     e.stopPropagation()
     if (pinned) {
       setPinned(false)
@@ -26,7 +29,12 @@ export function HoverTip({
       return
     }
     setPinned(true)
-    place(e)
+    if (e.detail === 0) {
+      const rect = e.currentTarget.getBoundingClientRect()
+      setPos({ x: rect.left, y: rect.bottom })
+    } else {
+      place(e)
+    }
   }
 
   useEffect(() => {
@@ -76,25 +84,24 @@ export function HoverTip({
 
   return (
     <>
-      <div
-        data-hover-tip
-        className="inline-flex max-w-full"
-        onMouseEnter={(e) => {
-          if (!pinned) place(e)
-        }}
-        onMouseMove={(e) => {
-          if (!pinned) place(e)
-        }}
-        onMouseLeave={() => {
-          if (!pinned) setPos(null)
-        }}
-        onClick={onClick}
-      >
-        {children}
-      </div>
+      <details data-hover-tip className="inline-block max-w-full">
+        <summary
+          className="inline-flex max-w-full cursor-help list-none [&::-webkit-details-marker]:hidden"
+          aria-expanded={pos ? true : undefined}
+          aria-controls={noteId}
+          onMouseEnter={e => { if (!pinned) place(e) }}
+          onMouseMove={e => { if (!pinned) place(e) }}
+          onMouseLeave={() => { if (!pinned) setPos(null) }}
+          onClick={onClick}
+        >
+          {children}
+        </summary>
+        {!pos && <div id={noteId} className="p-2 text-left normal-case tracking-normal">{content}</div>}
+      </details>
       {pos &&
         createPortal(
           <div
+            id={noteId}
             data-hover-tip
             className="fixed z-[9999]"
             style={{
