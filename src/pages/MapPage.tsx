@@ -375,6 +375,22 @@ export function MapPage() {
         </ul>
       </div>
 
+      {stateData && (
+        <details className="mb-6 rounded-xl border border-border px-4 py-3">
+          <summary className="cursor-pointer font-medium">State employment and median salaries</summary>
+          <table className="mt-4 w-full text-left text-sm">
+            <caption className="sr-only">BLS state figures for {occupation.title}</caption>
+            <thead><tr><th>State</th><th>Employment</th><th>Median annual pay</th></tr></thead>
+            <tbody>{Object.values(stateData).filter(state => state.occupations[socCode])
+              .sort((a, b) => a.name.localeCompare(b.name)).map(state => {
+                const cell = state.occupations[socCode]
+                return <tr key={state.name}><th scope="row">{state.name}</th>
+                  <td>{formatNumber(cell.employment || null)}</td><td>{formatSalary(cell.medianSalary || null)}</td></tr>
+              })}</tbody>
+          </table>
+        </details>
+      )}
+
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2.5 sm:gap-4 text-sm w-full mb-6">
         <Metric label="Entry Salary" value={formatSalary(occupation.entrySalary)} />
         <Metric label="Median Salary" value={formatSalary(occupation.medianSalary)} />

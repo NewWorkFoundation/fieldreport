@@ -1,11 +1,19 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { pages, pageHtml, sitemap } from './search-pages.mjs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { loadCatalog, renderReport } from '../dist-ssr/entry-server.js'
+import { publicPages, pageHtml, sitemap } from './search-pages.mjs'
 
-// Separate documents give unfurl bots metadata without running the SPA. Do not
-// put a homepage canonical into the shared fallback for dynamic result routes.
-const html = await readFile('dist/index.html', 'utf8')
-await mkdir('dist/search-pages', { recursive: true })
-for (const page of pages) {
-  await writeFile(`dist/search-pages/${page.file}.html`, pageHtml(html, page))
+const readData = async file => JSON.parse(await readFile('public/data/' + file, 'utf8'))
+const catalog = await loadCatalog(readData)
+if (catalog.error) throw new Error(catalog.error)
+const states = await readData('states.json')
+const template = await readFile('dist/index.html', 'utf8')
+const pages = publicPages(catalog)
+await mkdir('dist/search-pages/results', { recursive: true })
+await mkdir('dist/search-pages/map', { recursive: true })
+await writeFile('dist/shell.html', template)
+for (const { path, file } of pages) {
+  const report = renderReport(path, catalog, states)
+  await writeFile('dist/' + file, pageHtml(template, path, report))
 }
-await writeFile('dist/sitemap.xml', sitemap())
+await writeFile('dist/sitemap.xml', sitemap(pages))
+console.log(`Generated ${pages.length} public pages and their sitemap`)

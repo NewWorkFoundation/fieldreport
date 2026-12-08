@@ -19,7 +19,7 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
     width: 288,
     ready: false,
   })
-  const rootRef = useRef<HTMLSpanElement>(null)
+  const rootRef = useRef<HTMLDetailsElement>(null)
   const tipRef = useRef<HTMLSpanElement>(null)
   const tipId = useId()
 
@@ -91,14 +91,16 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
   }, [open])
 
   return (
-    <span ref={rootRef} className="relative inline-flex align-middle shrink-0">
-      <button
-        type="button"
-        aria-expanded={open}
+    <details ref={rootRef} className="relative inline-block align-middle shrink-0">
+      <summary
+        aria-expanded={open || undefined}
         aria-controls={tipId}
         aria-label={`About ${label}`}
-        onClick={() => setOpen((v) => !v)}
-        className="relative inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-mono text-muted hover:text-ink transition-colors"
+        onClick={event => {
+          event.preventDefault()
+          setOpen(v => !v)
+        }}
+        className="relative inline-flex cursor-pointer list-none [&::-webkit-details-marker]:hidden h-5 w-5 items-center justify-center rounded-full text-[11px] font-mono text-muted hover:text-ink transition-colors"
       >
         <span
           aria-hidden
@@ -107,7 +109,8 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
         <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-border hover:border-border-bright pointer-events-none">
           ?
         </span>
-      </button>
+      </summary>
+      {!open && <span id={tipId} className="block max-w-72 p-2 normal-case tracking-normal">{children}</span>}
       {open &&
         createPortal(
           <span
@@ -127,6 +130,6 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
           </span>,
           document.body,
         )}
-    </span>
+    </details>
   )
 }

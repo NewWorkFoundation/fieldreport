@@ -48,16 +48,12 @@
   },
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/search-pages/home.html"
-    },
-    {
       "source": "/v2",
-      "destination": "/search-pages/home.html"
+      "destination": "/index.html"
     },
     {
       "source": "/v3",
-      "destination": "/search-pages/home.html"
+      "destination": "/index.html"
     },
     {
       "source": "/receipts",
@@ -80,8 +76,64 @@
       "destination": "/search-pages/roles.html"
     },
     {
-      "source": "/((?!api(?:/|$)|robots\\.txt$|sitemap\\.xml$|search-pages/|assets/|brand/|data/|.*\\.(?:html|xml|txt|json|js|css|png|jpe?g|webp|svg|ico|woff2?)$).*)",
-      "destination": "/index.html"
+      "source": "/majors",
+      "destination": "/search-pages/majors.html"
+    },
+    {
+      "source": "/occupations",
+      "destination": "/search-pages/occupations.html"
+    },
+    {
+      "source": "/results/:cip",
+      "destination": "/search-pages/results/:cip.html"
+    },
+    {
+      "source": "/map/:soc",
+      "destination": "/search-pages/map/:soc.html"
+    },
+    {
+      "source": "/results/:cip/:place",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v2/results/:cip",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v2/results/:cip/:place",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v3/results/:cip",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v3/results/:cip/:place",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v2/map/:soc",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v3/map/:soc",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v3/roles/report",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v4",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/v4/:path*",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/dev/emails",
+      "destination": "/shell.html"
     }
   ],
   "headers": [
@@ -168,6 +220,24 @@
     },
     {
       "source": "/data/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/results/:cip/:place",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/shell.html",
       "headers": [
         {
           "key": "X-Robots-Tag",

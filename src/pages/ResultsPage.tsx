@@ -129,12 +129,12 @@ function gameplanHref(roles: readonly string[]): string {
 
 function MiniBar({ pct, color }: { pct: number; color: string }) {
   return (
-    <div className="h-1.5 w-full max-w-[4.5rem] bg-inset rounded-full overflow-hidden">
-      <div
-        className="h-full rounded-full"
+    <span className="block h-1.5 w-full max-w-[4.5rem] bg-inset rounded-full overflow-hidden">
+      <span
+        className="block h-full rounded-full"
         style={{ width: `${Math.min(100, Math.max(0, pct))}%`, backgroundColor: color }}
       />
-    </div>
+    </span>
   )
 }
 
@@ -952,6 +952,7 @@ function OccupancyRow({
       <td className="px-3 py-3 align-top">
         <Link
           to={`${mapBase}/${occ.soc}${mapFrom}`}
+          aria-label={`State employment and pay map for ${occ.title}`}
           onClick={(e) => e.stopPropagation()}
           className="text-ink underline underline-offset-2 hover:text-primary text-sm"
         >
@@ -1262,6 +1263,7 @@ function OccCard({
         <div className="flex flex-col items-end gap-0.5 shrink-0 text-sm font-medium">
           <Link
             to={`${mapBase}/${occ.soc}${mapFrom}`}
+            aria-label={`State employment and pay map for ${occ.title}`}
             onClick={(e) => e.stopPropagation()}
             className="text-ink underline underline-offset-2 min-h-11 inline-flex items-center"
           >
@@ -1374,7 +1376,7 @@ function CompetitionCell({
         </div>
       }
     >
-      <div className={`flex flex-col gap-1 cursor-help ${align === 'left' ? 'items-start' : 'items-start'}`}>
+      <span className={`flex flex-col gap-1 cursor-help ${align === 'left' ? 'items-start' : 'items-start'}`}>
         <span
           className="text-sm font-medium leading-none inline-flex items-center gap-1"
           style={{ color: resolved ? color : undefined }}
@@ -1392,7 +1394,7 @@ function CompetitionCell({
           {ratio != null ? `${formatRatio(ratio)} grads per opening` : 'no data'}
         </span>
         {ratio != null && <MiniBar pct={competitionFill(ratio)} color={color} />}
-      </div>
+      </span>
     </HoverTip>
   )
 }
@@ -1443,7 +1445,7 @@ function AiRiskCell({ occ, align = 'start' }: { occ: Occupation; align?: 'start'
         </div>
       }
     >
-      <div className={`flex flex-col gap-1 cursor-help ${align === 'left' ? 'items-start' : 'items-start'}`}>
+      <span className={`flex flex-col gap-1 cursor-help ${align === 'left' ? 'items-start' : 'items-start'}`}>
         <span className="font-mono tabular-nums text-sm text-ink leading-none">
           {score != null ? `${Math.round(score)} of 10` : '—'}
         </span>
@@ -1451,7 +1453,7 @@ function AiRiskCell({ occ, align = 'start' }: { occ: Occupation; align?: 'start'
           {band}
         </span>
         {score != null && <MiniBar pct={pct} color={barColor} />}
-      </div>
+      </span>
     </HoverTip>
   )
 }
@@ -1497,7 +1499,7 @@ function EntryBarrierCell({
         </div>
       }
     >
-      <div className="flex flex-col gap-0.5 cursor-help items-start">
+      <span className="flex flex-col gap-0.5 cursor-help items-start">
         <span
           className="text-sm font-medium leading-none inline-flex items-center gap-1"
           style={{ color }}
@@ -1512,7 +1514,7 @@ function EntryBarrierCell({
           )}
         </span>
         <span className="text-[11px] text-muted leading-tight">{flag}</span>
-      </div>
+      </span>
     </HoverTip>
   )
 }
