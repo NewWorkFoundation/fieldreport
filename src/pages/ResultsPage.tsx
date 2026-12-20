@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useData } from '../data/DataContext'
 import { DocumentMeta } from '../components/DocumentMeta'
 import { HoverTip } from '../components/HoverTip'
+import { LiveOpeningsDrawer } from '../components/LiveOpeningsDrawer'
 import { MajorSearch } from '../components/MajorSearch'
 import { JobsArrow, WageSparkline } from '../components/WageSparkline'
 import {
@@ -491,6 +492,11 @@ export function ResultsPage() {
           </button>
         </p>
       ) : null}
+
+      <LiveOpeningsDrawer
+        cipCode={cipCode}
+        majorName={displayName}
+      />
 
       <SeverityLegend />
       <ColumnDefinitions />

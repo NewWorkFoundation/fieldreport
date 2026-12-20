@@ -3,6 +3,7 @@ import { MajorSearch } from '../components/MajorSearch'
 import { DocumentMeta } from '../components/DocumentMeta'
 import { Mascot } from '../components/Mascot'
 import { FieldReportEntryGraphic } from '../components/FieldReportEntryGraphic'
+import { DEARCC_SPOTLIGHT_TRACKS } from '../lib/dearccTracks'
 import { useAppPaths } from '../lib/useAppPaths'
 import { useTheme } from '../lib/theme'
 import { useData } from '../data/DataContext'
@@ -88,6 +89,71 @@ export function HomePage() {
       <div className="mt-14 w-full max-w-4xl">
         <FieldReportEntryGraphic />
       </div>
+
+      {/* 36px category break: dearCC AI-era spotlight tracks & tools */}
+      <section
+        aria-label="Explore dearCC tracks and tools"
+        className="mt-9 w-full max-w-4xl border-t border-border pt-9"
+      >
+        <div className="text-center">
+          <p className="text-[11.5px] font-medium uppercase tracking-[0.08em] text-muted">
+            Live openings and AI-era tracks
+          </p>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+            Start from a spotlight track
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
+            Fresh 48-hour direct openings, realistic AI interview workflows, and scoped weekend projects across dearCC&apos;s core tracks.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {DEARCC_SPOTLIGHT_TRACKS.map((track) => (
+            <Link
+              key={track.id}
+              to={`/tracks/${track.id}`}
+              className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 no-underline transition-colors hover:border-ink"
+            >
+              <div>
+                <p className="text-sm font-bold text-ink">{track.label}</p>
+                <p className="mt-1 font-mono text-xs text-muted tabular-nums">
+                  {track.entryPayBand}
+                </p>
+              </div>
+              <span className="mt-4 text-xs font-semibold text-ink">
+                See live openings →
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/plan"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-black px-5 text-sm font-bold text-white no-underline hover:bg-coral hover:text-black"
+          >
+            Build my game plan →
+          </Link>
+          <Link
+            to="/build"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-semibold text-ink no-underline hover:border-ink"
+          >
+            Weekend build briefs
+          </Link>
+          <Link
+            to="/brief"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-semibold text-ink no-underline hover:border-ink"
+          >
+            Weekly Fresh-48 brief
+          </Link>
+          <Link
+            to="/embed/campus"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-semibold text-ink no-underline hover:border-ink"
+          >
+            Campus internships board
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }

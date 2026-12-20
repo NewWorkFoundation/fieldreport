@@ -7,14 +7,19 @@ import { useAppPaths } from '../lib/useAppPaths'
 export function Layout({ children }: { children: ReactNode }) {
   const { home } = useAppPaths()
   const { pathname } = useLocation()
-  if (pathname === '/graphic' || pathname.endsWith('/graphic')) {
+  if (
+    pathname === '/graphic' ||
+    pathname.endsWith('/graphic') ||
+    pathname === '/embed/campus' ||
+    pathname.endsWith('/embed/campus')
+  ) {
     return <>{children}</>
   }
   const emailLab = pathname === '/dev/emails' || pathname.endsWith('/dev/emails')
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-page text-ink antialiased">
-      <header className="border-b border-border sticky top-0 z-30 bg-page pt-[env(safe-area-inset-top)]">
+      <header className="border-b border-border sticky top-0 z-30 bg-page pt-[env(safe-area-inset-top)] print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2.5 flex items-center justify-between gap-3">
           <div className="min-w-0 inline-flex items-center gap-2.5">
             <Link
@@ -35,7 +40,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="flex-1 min-w-0">{children}</main>
 
       {!emailLab ? (
-      <footer className="border-t border-border mt-auto pb-[env(safe-area-inset-bottom)]">
+      <footer className="border-t border-border mt-auto pb-[env(safe-area-inset-bottom)] print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col gap-3 text-xs text-muted">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
