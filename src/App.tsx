@@ -21,6 +21,11 @@ import { V4ResultsPage } from './pages/v4/V4ResultsPage'
 import { V4FootprintPage } from './pages/v4/V4FootprintPage'
 import { RolePickerPage } from './pages/RolePickerPage'
 import { RoleReportPage } from './pages/RoleReportPage'
+import { GamePlanFlowPage } from './pages/GamePlanFlowPage'
+import { InterviewBuildPage } from './pages/InterviewBuildPage'
+import { CampusEmbedPage } from './pages/CampusEmbedPage'
+import { FreshBriefPage } from './pages/FreshBriefPage'
+import { TrackDetailPage } from './pages/TrackDetailPage'
 import { DearccProfileHandoff } from './components/DearccProfileHandoff'
 import {
   V4BadgesPage,
@@ -56,6 +61,11 @@ export function AppRoutes() {
             <Route path="/" element={<HomePage />} />
             <Route path="/majors" element={<DirectoryPage kind="majors" />} />
             <Route path="/occupations" element={<DirectoryPage kind="occupations" />} />
+            <Route path="/tracks/:trackId" element={<TrackDetailPage />} />
+            <Route path="/plan" element={<GamePlanFlowPage />} />
+            <Route path="/build" element={<InterviewBuildPage />} />
+            <Route path="/brief" element={<FreshBriefPage />} />
+            <Route path="/embed/campus" element={<CampusEmbedPage />} />
             <Route path="/dev/emails" element={<EmailLabPage />} />
             <Route path="/graphic" element={<DeadFieldGraphic />} />
             <Route path="/receipts" element={<V3ReceiptsPage />} />

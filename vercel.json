@@ -9,6 +9,18 @@
     "api/email/sent.js": {
       "includeFiles": "server/**"
     },
+    "api/jobs/openings.js": {
+      "includeFiles": "{server/**,public/data/occupations.json,public/data/ai-impact.json}"
+    },
+    "api/jobs/diagnostic.js": {
+      "includeFiles": "{server/**,public/data/occupations.json,public/data/ai-impact.json}"
+    },
+    "api/jobs/internships.js": {
+      "includeFiles": "{server/**,public/data/occupations.json,public/data/ai-impact.json}"
+    },
+    "api/jobs/mcp.js": {
+      "includeFiles": "{server/**,public/data/occupations.json,public/data/ai-impact.json}"
+    },
     "api/v3/report.js": {
       "includeFiles": "{server/**,public/data/majors.json,public/data/occupations.json,public/data/crosswalk.json,public/data/places.json,public/data/v3/**}",
       "maxDuration": 60
@@ -134,6 +146,26 @@
     {
       "source": "/dev/emails",
       "destination": "/shell.html"
+    },
+    {
+      "source": "/plan",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/build",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/brief",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/embed/campus",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/tracks/:trackId",
+      "destination": "/shell.html"
     }
   ],
   "headers": [
@@ -238,6 +270,42 @@
     },
     {
       "source": "/shell.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/embed/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/plan",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/build",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/brief",
       "headers": [
         {
           "key": "X-Robots-Tag",

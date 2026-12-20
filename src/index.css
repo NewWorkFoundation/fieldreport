@@ -193,3 +193,11 @@ html.report-shell *::-webkit-scrollbar-thumb {
     display: none;
   }
 }
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

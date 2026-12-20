@@ -8,6 +8,8 @@ import { v3ApiPlugin } from './server/v3Api.mjs'
 import { v4ApiPlugin } from './server/v4Api.mjs'
 // @ts-expect-error — no .d.ts for server/*.mjs under nodenext
 import { subscribeApiPlugin } from './server/subscribeApi.mjs'
+// @ts-expect-error — no .d.ts for server/*.mjs under nodenext
+import { jobServeApiPlugin } from './server/jobServeApi.mjs'
 
 export default defineConfig(({ mode }) => {
   // Expose AOI_* to the Vite Node process (API plugin), not to the browser.
@@ -20,6 +22,7 @@ export default defineConfig(({ mode }) => {
     'PROFILE_SYNC_SECRET',
     'RESEND_API_KEY',
     'RESEND_FROM_EMAIL',
+    'JOB_INDEX_DATABASE_URL',
   ]) {
     if (env[key] && !process.env[key]) process.env[key] = env[key]
   }
@@ -46,6 +49,7 @@ export default defineConfig(({ mode }) => {
       v3ApiPlugin(),
       v4ApiPlugin(),
       subscribeApiPlugin(),
+      jobServeApiPlugin(),
     ],
   }
 })
